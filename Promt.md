@@ -35,12 +35,14 @@ Ich werde alle Texte auf Deutsch verfassen, möchte mir aber offen halten sie sp
 
 
 ## Navigation auf der Seite
+Man soll am Anfang auf einer Landing-Page Landen. Auf der Soll ein wenig erklärt werden, wie man auf der Seite Navigiert und welche Dinge man sich als neuer Spieler denn auschauen muss.
 Ich möchte die Seite in unterseiten Einteilen, durch welche man übersichtlich Navigieren kann. Dazu soll eine Navigationsleiste eingefügt werden, mit welcher man durch die einzelnen Kapitel und Unterkapitel navigieren kann. Auch soll es möglich sein, die Seiten im Text untereinander zu verlinken. Wenn ich z.b. bei einem Zauber einen Effekt wie Verbrennung erwähne soll das über ein Link mit der Seite zur Erklärung von Verbrennung verlinkt sein.
 Ich möchte auch eine Suche haben, sodass ich nach bestimmten Themen suchen kann und dann auf die entsprechende seite komme. Z.b. möchte ich in der Suche Feuerball eingeben können und werde dann auf die Seite des Zaubers geleitet.
 
 
 ### Aufbau der Kapitel
 Auch wenn du dich an die Struktur in den eingelesenen Dokumenten richtest, die nun folgende Struktur soll stärker berücksichtigt werden beim Aufbau der Webseite:
+* Landing-Page
 * Grundmechaniken
     * Geld
     * Kampfsystem
