@@ -8,7 +8,8 @@ Ich habe selbst ein Pen and Paper Regelwerk erfunden. Dieses wurde in Word (spä
 
 
 ## Hardware und System
-Ich habe bereits einen Server (Raspberry Pi mit RasperianOS). Auf diesem läuft bereits eine Anwendung, sowie ein NGinx Dienst, durch welchen ich den Zugriff von außen regele. Alles davon läuft in separaten Docker Container. Die neue Anwendung (AOP-Online) soll als Spring ebenfalls als ein Docker-Container starten.
+Ich habe bereits einen Server (Raspberry Pi mit RasperianOS). Auf diesem läuft bereits eine Anwendung, sowie ein NGinx Dienst, durch welchen ich den Zugriff von außen regele. Alles davon läuft in separaten Docker Container. Die neue Anwendung (AOP-Online) soll ebenfalls als ein Docker-Container starten. Die Kommunikation zum proxy soll über das Netzwerk "proxyweb" stattfinden.
+Die Anwendung soll eine Java Spring Webanwendung sein. Als Buildsystem verwende gradle. Schreibe umfangreiche Unit-Tests. Dabei sollen einzelne Klassen und Systeme getestet werden, sowie die Architektur und Ende-zu-Ende Tests. Kommentiere den generierten Code umfangreich, sodass ich als Mensch gut nachvollziehen kann, was im Code passiert. Erstelle ebenfalls eine umfangreiche und ausführliche Dokumentation. Diese soll vorallem auch Design-Entscheidungen beinhalten. Besonderen Fokus dabei auf Wahl der Subsysteme, Library sowie Architektur der Anwendung.
 
 
 ## Inhalt und Darstellung
@@ -113,6 +114,7 @@ Auch wenn du dich an die Struktur in den eingelesenen Dokumenten richtest, die n
 
 ## Editierung
 Ich möchte eine Möglichkeit einbauen die Texte direkt auf der Webseite zu editiern, ähnlich wie in Wikipedia. Dazu soll man sich als Editor ausgeben können (mithilfe von Passwort). Das Editieren soll in rich-text wie Markdown möglich sein. Vorzugsweiße sollen auch LaTeX Befehle gerendert werden. Die Änderungen sollten persistent gegenüber einem Neustart der Anwendung sein. Man soll auch neue Unterkapitel anlegen können.
+Um zu verhindern, dass einfach jeder Editieren kann, soll die Editierung durch ein Password oder eine andere Form der Anmeldung gewährleistet werden.
 
 
 ### Editierung Charakterbögen
@@ -123,3 +125,8 @@ Die Charakterbögen haben eine sehr aufwendige Formatierung. Um diese zu editier
 ## Technische Entscheidungen
 * Speichern von Bildern in lokalem File-System
 * Nutze als Editor den CKEditor
+* Framework: Java Spring
+* Buildsystem: gradle
+* Kommunikation zum Proxy über Dockernetzwerk: "proxyweb"
+* Umfangreiche Unit-Tests inklusive Architektur und Ende-zu-Ende Tests
+* Umfangreiche Dokumentation, sowie ausführliche Kommentare im Code
