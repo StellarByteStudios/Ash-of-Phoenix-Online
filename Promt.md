@@ -132,3 +132,39 @@ Die Charakterbögen haben eine sehr aufwendige Formatierung. Um diese zu editier
 * Kommunikation zum Proxy über Dockernetzwerk: "proxyweb"
 * Umfangreiche Unit-Tests inklusive Architektur und Ende-zu-Ende Tests
 * Umfangreiche Dokumentation, sowie ausführliche Kommentare im Code
+
+
+
+
+## Arbeitsweiße
+Ich möchte, dass du dieses Softwareprojekt vollständig
+analysierst und anschließend selbstständig entwickelst.
+
+Arbeite im Deep-Reasoning-Modus.
+
+Warte nicht auf weitere Anweisungen für jeden einzelnen
+Implementierungsschritt.
+
+Vorgehensweise:
+
+1. Analysiere zunächst das gesamte Projekt.
+2. Erstelle eine Architekturübersicht.
+3. Erstelle einen detaillierten Entwicklungsplan.
+4. Teile die Entwicklung in Meilensteine auf.
+5. Arbeite die Meilensteine eigenständig ab.
+6. Überprüfe regelmäßig deine Implementierung.
+7. Führe Tests aus und behebe Fehler.
+8. Überprüfe am Ende alle Anforderungen.
+
+Verwende deine verfügbaren Tools aktiv.
+
+Arbeite mit Git und erstelle sinnvolle Commits
+nach abgeschlossenen Meilensteinen.
+
+Ändere keine sicherheitskritischen Konfigurationen,
+lösche keine wichtigen Daten und führe keine
+externen Deployments ohne meine Zustimmung aus.
+
+Beende deine Arbeit erst, wenn die definierten
+Abnahmekriterien erfüllt sind oder ein echtes
+Hindernis besteht.
