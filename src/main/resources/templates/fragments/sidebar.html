@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+  Rekursive Navigationsleiste.
+  Technik-Hinweis (siehe docs/ARCHITECTURE.md, Abschnitt "Template-Technik"):
+  Thymeleaf unterstützt KEINE klassischen rekursiven Funktionsaufrufe, aber ein Fragment DARF
+  sich selbst per th:replace erneut einbinden - dadurch lässt sich ein beliebig tiefer Baum
+  (Kapitel -> Unterkapitel -> Unter-Unterkapitel, z.B. Rassen -> Elfen -> Mondelfen) mit EINER
+  einzigen Fragment-Definition rendern, ohne die Verschachtelungstiefe im Code hart zu codieren.
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Äußerer Einstiegspunkt: packt die oberste Ebene in <ul class="aop-nav-root"> -->
+<div th:fragment="sidebarRoot (nodes)">
+    <ul class="aop-nav aop-nav--root" th:replace="~{this :: navItems(${nodes})}"></ul>
+</div>
+
+<!-- Wiederverwendbarer, rekursiver Teil: eine Liste von Geschwisterknoten -->
+<ul th:fragment="navItems (nodes)" class="aop-nav">
+    <li th:each="node : ${nodes}"
+        th:classappend="${node.currentPage()} ? 'aop-nav__item--active' : ''"
+        class="aop-nav__item">
+
+        <a th:href="@{'/wiki/' + ${node.slugPath()}}" class="aop-nav__link"
+           th:classappend="${node.dmOnly()} ? 'aop-nav__link--dm' : ''">
+            <img th:if="${node.iconRef()} != null" th:src="@{'/images/icons/' + ${node.iconRef()}}"
+                 class="aop-nav__icon" alt=""/>
+            <span th:text="${node.title()}">Kapitelname</span>
+            <!-- Kleines Schloss-Symbol kennzeichnet DM-only-Kapitel für eingeloggte Editoren -->
+            <span th:if="${node.dmOnly()}" class="aop-nav__dm-badge" title="Nur Spielleiter-Ansicht">DM</span>
+        </a>
+
+        <!-- Rekursiver Aufruf: Unterkapitel werden mit genau demselben Fragment gerendert -->
+        <ul th:if="${not #lists.isEmpty(node.children())}"
+            th:replace="~{this :: navItems(${node.children()})}"></ul>
+    </li>
+</ul>
+
+</body>
+</html>

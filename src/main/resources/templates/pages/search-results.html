@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:replace="~{layout/base :: layout('Suche', ~{::section})}">
+<section>
+    <h1>Suchergebnisse für "<span th:text="${query}">Begriff</span>"</h1>
+
+    <p th:if="${#lists.isEmpty(hits)}">Keine Treffer gefunden.</p>
+
+    <ul class="aop-search-results" th:unless="${#lists.isEmpty(hits)}">
+        <li th:each="hit : ${hits}">
+            <a th:href="@{'/wiki/' + ${hit.slugPath()}}" th:text="${hit.title()}">Titel</a>
+            <p th:text="${hit.snippet()}">Textauszug …</p>
+        </li>
+    </ul>
+</section>
+</th:block>
+</body>
+</html>

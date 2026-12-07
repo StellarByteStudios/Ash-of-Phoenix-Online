@@ -1,0 +1,119 @@
+// =================================================================================================
+// _layout.scss – Gesamtlayout der Seite (Kopfzeile, Navigation, Inhaltsbereich)
+// -------------------------------------------------------------------------------------------------
+// MOBILE-FIRST-PRINZIP (siehe Aufgabenstellung, Abschnitt "Optik"):
+// Die Regeln AUSSERHALB der @media-Abfrage gelten für das kleinste/einfachste Layout
+// (Smartphone-Hochformat): Navigation ist standardmäßig eingeklappt und liegt horizontal
+// als aufklappbares Menü OBERHALB des Inhalts. Erst AB dem Breakpoint $breakpoint-desktop wird
+// auf das klassische Wikipedia-Layout mit fester linker Sidebar umgeschaltet.
+// =================================================================================================
+
+.aop-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: $header-height;
+    padding: 0 1rem;
+    background-color: $color-header-bg;
+    border-bottom: 1px solid $color-border-light;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    &__brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-family: $font-family-ui;
+        font-weight: 700;
+    }
+
+    &__logo {
+        color: $color-text;
+        &:hover { text-decoration: none; color: $color-link; }
+    }
+
+    &__search {
+        flex: 1;
+        min-width: 0;
+
+        input {
+            width: 100%;
+            padding: 0.4em 0.6em;
+            border: 1px solid $color-border;
+            border-radius: $border-radius-base;
+        }
+    }
+
+    &__actions {
+        display: none; // auf sehr kleinen Bildschirmen zunächst ausgeblendet, siehe Breakpoint unten
+        align-items: center;
+        gap: 0.75rem;
+        font-family: $font-family-ui;
+        font-size: $font-size-small;
+    }
+}
+
+.aop-sidebar-toggle {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.aop-layout {
+    display: flex;
+    flex-direction: column; // Mobile: Sidebar oberhalb des Inhalts (nach dem Aufklappen)
+}
+
+.aop-sidebar {
+    display: none; // Mobile: standardmäßig eingeklappt
+    background-color: $color-sidebar-bg;
+    border-bottom: 1px solid $color-border-light;
+    padding: 0.75rem 1rem;
+
+    &--open {
+        display: block;
+    }
+}
+
+.aop-content {
+    padding: 1rem;
+    max-width: $content-max-width;
+    margin: 0 auto;
+    width: 100%;
+}
+
+// =================================================================================================
+// Ab hier: Desktop-Layout (feste linke Sidebar, wie bei Wikipedia)
+// =================================================================================================
+@media (min-width: $breakpoint-desktop) {
+
+    .aop-header__actions {
+        display: flex;
+    }
+
+    .aop-sidebar-toggle {
+        display: none; // auf Desktop nicht nötig, Sidebar ist immer sichtbar
+    }
+
+    .aop-layout {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .aop-sidebar {
+        display: block; // immer sichtbar, unabhängig vom Aufklapp-Zustand
+        width: $sidebar-width;
+        flex-shrink: 0;
+        min-height: calc(100vh - #{$header-height});
+        border-bottom: none;
+        border-right: 1px solid $color-border-light;
+    }
+
+    .aop-content {
+        flex: 1;
+        margin: 0;
+        padding: 1.5rem 2rem;
+    }
+}

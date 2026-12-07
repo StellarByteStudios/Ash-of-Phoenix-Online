@@ -1,0 +1,47 @@
+// =================================================================================================
+// _components/_forms.scss – Editor-/Login-/DM-Kennungs-Formulare
+// =================================================================================================
+
+.aop-narrow-form {
+    max-width: 24rem;
+}
+
+.aop-editor__form, .aop-narrow-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    label { font-weight: 600; font-size: $font-size-small; margin-top: 0.6rem; }
+
+    input, select, textarea {
+        padding: 0.5em;
+        border: 1px solid $color-border;
+        border-radius: $border-radius-base;
+    }
+
+    textarea { font-family: $font-family-mono; resize: vertical; }
+
+    button { align-self: flex-start; margin-top: 1rem; }
+}
+
+.aop-latex-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    textarea { width: 100%; font-family: $font-family-mono; }
+
+    iframe {
+        width: 100%;
+        min-height: 400px;
+        border: 1px solid $color-border;
+    }
+}
+
+@media (min-width: $breakpoint-desktop) {
+    .aop-latex-editor {
+        flex-direction: row;
+
+        textarea, iframe { width: 50%; }
+    }
+}

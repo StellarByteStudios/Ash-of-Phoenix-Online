@@ -1,0 +1,84 @@
+// =================================================================================================
+// _base.scss – globale Grundstile (Reset, Typografie)
+// Mobile-First: alle Regeln hier gelten als Basis für JEDE Bildschirmgröße; Abweichungen für
+// größere Bildschirme stehen ausschließlich in _layout.scss hinter @media (min-width: ...).
+// =================================================================================================
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    // Nutzt die Browser-/Systemeinstellung als Basis - respektiert Nutzer, die eine größere
+    // Standardschrift eingestellt haben (Barrierefreiheit).
+    font-size: 100%;
+}
+
+body {
+    margin: 0;
+    background-color: $color-background;
+    color: $color-text;
+    font-family: $font-family-base;
+    font-size: $font-size-base;
+    line-height: $line-height-base;
+}
+
+h1, h2, h3, h4 {
+    font-family: $font-family-base;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 1.2em 0 0.5em;
+}
+
+h1 { font-size: $font-size-h1; border-bottom: 1px solid $color-border-light; padding-bottom: 0.3em; }
+h2 { font-size: $font-size-h2; border-bottom: 1px solid $color-border-light; padding-bottom: 0.2em; }
+h3 { font-size: $font-size-h3; }
+
+p { margin: 0 0 1em; }
+
+a {
+    color: $color-link;
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+    &:visited { color: $color-link-visited; }
+}
+
+ul, ol {
+    padding-left: 1.4em;
+}
+
+img { max-width: 100%; }
+
+button, input, select, textarea {
+    font-family: $font-family-ui;
+    font-size: $font-size-base;
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid $color-border;
+    background: $color-background-alt;
+    border-radius: $border-radius-base;
+    padding: 0.4em 0.9em;
+    transition: background-color $transition-fast;
+
+    &:hover { background-color: $color-border-light; }
+}
+
+// Inline-Icons (z.B. Flamme/Gift/Rüstung-Symbole im Fließtext, siehe InlineTagResolverService)
+.aop-inline-icon, .aop-tag-icon {
+    width: 1.1em;
+    height: 1.1em;
+    vertical-align: text-bottom;
+    margin-right: 0.2em;
+}
+
+.aop-tag-link {
+    white-space: nowrap;
+}
+
+.aop-error {
+    color: $color-error;
+    font-weight: 600;
+}

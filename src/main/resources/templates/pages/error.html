@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:replace="~{layout/base :: layout('Fehler', ~{::section})}">
+<section>
+    <h1>Es ist ein Fehler aufgetreten</h1>
+    <p th:text="${message}">Unerwarteter Fehler.</p>
+    <p><a th:href="@{/}">Zurück zur Startseite</a></p>
+</section>
+</th:block>
+</body>
+</html>

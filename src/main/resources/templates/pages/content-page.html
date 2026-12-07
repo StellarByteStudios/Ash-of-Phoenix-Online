@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<th:block th:replace="~{layout/base :: layout(${page.title()}, ~{::section})}">
+<section class="aop-page">
+
+    <!-- Breadcrumb-Pfad, z.B. Klassen / Krieger / Kämpfer -->
+    <nav class="aop-breadcrumbs" aria-label="Breadcrumb">
+        <span th:each="crumb, iter : ${page.breadcrumbs()}">
+            <a th:href="@{'/wiki/' + ${crumb.slugPath()}}" th:text="${crumb.title()}">Kapitel</a>
+            <span th:if="${!iter.last}"> / </span>
+        </span>
+    </nav>
+
+    <div class="aop-page__heading">
+        <h1 th:text="${page.title()}">Kapitelname</h1>
+        <!-- Stift-Symbol nur für eingeloggte Editoren sichtbar (sec:authorize wertet die
+             Spring-Security-Rollen direkt im Template aus - siehe thymeleaf-extras-springsecurity6) -->
+        <a sec:authorize="hasAnyRole('EDITOR','ADMIN')" th:href="@{'/editor/' + ${page.slugPath()}}"
+           class="aop-page__edit-link" th:text="#{page.edit}">✎ Bearbeiten</a>
+    </div>
+
+    <p th:if="${page.dmOnly()}" class="aop-dm-banner">
+        Dieses Kapitel ist nur in der Spielleiter-Ansicht sichtbar.
+    </p>
+    <p th:if="${page.usingFallbackLocale()}" class="aop-fallback-banner">
+        Für die gewählte Sprache liegt noch keine Übersetzung vor - es wird der deutsche Text angezeigt.
+    </p>
+
+    <!-- Der bereits serverseitig sanitizte und Tag-aufgelöste Haupttext.
+         th:utext ist hier sicher, weil RichTextSanitizationService JEDE Bearbeitung vor dem
+         Speichern bereinigt (siehe Service-Javadoc) - es wird nie rohes Nutzereingabe-HTML
+         ungeprüft ausgegeben. -->
+    <div class="aop-body" th:utext="${page.bodyHtml()}">Seiteninhalt …</div>
+
+    <!-- Strukturierte, filter-/sortierbare Tabellen (siehe DataTable + static/js/table-filter.js) -->
+    <div th:each="table : ${page.tables()}" class="aop-table-block">
+        <h2 th:if="${table.caption()}" th:text="${table.caption()}">Tabellenüberschrift</h2>
+
+        <!-- Vom JS generierte Filterleiste wird hier eingehängt (progressive enhancement:
+             ohne JavaScript bleibt die vollständige Tabelle trotzdem lesbar). -->
+        <div class="aop-table-filters" aria-hidden="true"></div>
+
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th th:each="col : ${table.columns()}"
+                    th:text="${col.label()}"
+                    th:data-key="${col.key()}"
+                    th:data-filterable="${col.filterable()}"
+                    th:classappend="${col.sortable()} ? 'is-sortable' : ''">Spalte</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="row : ${table.rows()}">
+                <td th:each="col : ${table.columns()}" th:text="${row.get(col.key())}">Wert</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+</th:block>
+</body>
+</html>

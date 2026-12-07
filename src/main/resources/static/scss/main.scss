@@ -1,0 +1,17 @@
+// =================================================================================================
+// main.scss – Einstiegspunkt für den SCSS-Compiler.
+// -------------------------------------------------------------------------------------------------
+// Das Gradle-Plugin "io.freefair.sass-java" kompiliert GENAU diese Datei (und alles, was sie per
+// @use/@import einbindet) zu static/css/main.css (siehe build.gradle.kts + docs/SCSS_PIPELINE.md).
+//
+// Reihenfolge ist wichtig: Variablen zuerst (werden von allen folgenden Dateien verwendet),
+// dann Basisstile, dann Layout, dann einzelne Komponenten.
+// =================================================================================================
+
+@import "variables";
+@import "base";
+@import "layout";
+@import "components/sidebar";
+@import "components/table";
+@import "components/tags";
+@import "components/forms";

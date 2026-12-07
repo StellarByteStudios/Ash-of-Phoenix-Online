@@ -1,0 +1,56 @@
+// =================================================================================================
+// _components/_table.scss – Strukturierte, filter-/sortierbare Tabellen (siehe DataTable,
+// static/js/table-filter.js)
+// =================================================================================================
+
+.aop-table-block {
+    margin: 1.5rem 0;
+    overflow-x: auto; // breite Tabellen scrollen innerhalb ihres eigenen Containers (Mobile-First!)
+}
+
+.aop-table-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+
+    select {
+        padding: 0.25em 0.4em;
+        border: 1px solid $color-border;
+        border-radius: $border-radius-base;
+    }
+}
+
+table.data-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: $font-size-small;
+
+    th, td {
+        border: 1px solid $color-border-light;
+        padding: 0.4em 0.6em;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    thead th {
+        background-color: $color-table-header-bg;
+        position: sticky;
+        top: 0;
+
+        &.is-sortable {
+            cursor: pointer;
+            user-select: none;
+
+            &::after { content: " ⇅"; opacity: 0.5; font-size: 0.8em; }
+        }
+    }
+
+    tbody tr:hover {
+        background-color: $color-table-row-hover;
+    }
+
+    tbody tr.is-hidden {
+        display: none;
+    }
+}

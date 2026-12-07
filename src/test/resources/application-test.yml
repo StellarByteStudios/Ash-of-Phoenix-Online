@@ -1,0 +1,23 @@
+# Wird von @ActiveProfiles("test") in den schnellen Web-/Service-Tests genutzt.
+# Integrationstests, die eine echte Postgres-Instanz benötigen (z.B. um den SQL-Dialekt und
+# Flyway-Migrationen realistisch zu prüfen), verwenden stattdessen Testcontainers
+# (siehe src/test/java/.../integration/PostgresIntegrationTestBase.java).
+spring:
+  datasource:
+    url: jdbc:h2:mem:aop_online_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+aop:
+  # Syntaktisch gültiger BCrypt-Hash NUR für Tests (kein Produktionsgeheimnis) - entspricht dem
+  # Klartext "secret", falls ein künftiger Test tatsächlich eine erfolgreiche DM-Anmeldung prüfen möchte.
+  dm-passphrase-hash: "$2a$10$N9qo8uLOickgx2ZMRZoMye1VdHLx/PmhBuBROV0PotgVKujtuYLSO"
+  latex:
+    binary: pdflatex
+    timeout-seconds: 5

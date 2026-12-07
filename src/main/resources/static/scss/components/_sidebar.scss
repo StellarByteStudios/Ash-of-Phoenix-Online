@@ -1,0 +1,61 @@
+// =================================================================================================
+// _components/_sidebar.scss – Navigationsbaum (rekursiv verschachtelte <ul>/<li>, siehe
+// templates/fragments/sidebar.html)
+// =================================================================================================
+
+.aop-nav {
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+    font-family: $font-family-ui;
+    font-size: $font-size-small;
+
+    .aop-nav {
+        // Eingerückte Darstellung für jede weitere Verschachtelungsebene
+        // (Kapitel -> Unterkapitel -> Unter-Unterkapitel, z.B. Rassen -> Elfen -> Mondelfen)
+        padding-left: 1rem;
+        border-left: 1px solid $color-border-light;
+        margin-left: 0.4rem;
+    }
+}
+
+.aop-nav__item {
+    margin: 0.15rem 0;
+
+    &--active > .aop-nav__link {
+        font-weight: 700;
+        color: $color-text;
+    }
+}
+
+.aop-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.3rem;
+    border-radius: $border-radius-base;
+    color: $color-text;
+
+    &:hover {
+        background-color: $color-border-light;
+        text-decoration: none;
+    }
+
+    &--dm {
+        color: $color-dm-accent;
+    }
+}
+
+.aop-nav__icon {
+    width: 1em;
+    height: 1em;
+}
+
+.aop-nav__dm-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #fff;
+    background-color: $color-dm-accent;
+    border-radius: $border-radius-base;
+    padding: 0 0.3em;
+}

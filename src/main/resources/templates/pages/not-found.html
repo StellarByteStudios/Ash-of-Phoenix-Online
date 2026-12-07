@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:replace="~{layout/base :: layout('Nicht gefunden', ~{::section})}">
+<section>
+    <h1>Seite nicht gefunden</h1>
+    <p th:text="#{error.notFound}">Diese Seite existiert nicht.</p>
+    <p><a th:href="@{/}">Zurück zur Startseite</a></p>
+</section>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:replace="~{layout/base :: layout('Anmelden', ~{::section})}">
+<section class="aop-narrow-form">
+    <h1>Als Editor anmelden</h1>
+    <p class="aop-error" th:if="${loginFailed}">Benutzername oder Passwort falsch.</p>
+    <form th:action="@{/login}" method="post">
+        <label for="username">Benutzername</label>
+        <input type="text" id="username" name="username" required="required"/>
+        <label for="password">Passwort</label>
+        <input type="password" id="password" name="password" required="required"/>
+        <button type="submit">Anmelden</button>
+    </form>
+</section>
+</th:block>
+</body>
+</html>

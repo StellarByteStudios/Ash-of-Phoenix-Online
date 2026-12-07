@@ -1,0 +1,39 @@
+// =================================================================================================
+// _components/_tags.scss – Banner für DM-only-Inhalte und fehlende Übersetzungen
+// (die Icon-Tags selbst - Flamme/Gift/Rüstung/Hände - erben ihre Größe bereits aus
+// .aop-inline-icon in _base.scss und benötigen keine weitere Komponentenklasse)
+// =================================================================================================
+
+.aop-dm-banner {
+    background-color: $color-dm-banner-bg;
+    border-left: 4px solid $color-dm-accent;
+    padding: 0.6em 1em;
+    font-size: $font-size-small;
+}
+
+.aop-fallback-banner {
+    background-color: $color-fallback-banner-bg;
+    border-left: 4px solid #e0a500; // bewusst als fixer Wert, nicht aus $color-* (reiner Hinweisrahmen)
+    padding: 0.6em 1em;
+    font-size: $font-size-small;
+}
+
+.aop-page__heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+
+    h1 { margin: 0; border: none; flex: 1; }
+}
+
+.aop-page__edit-link {
+    font-size: $font-size-small;
+    white-space: nowrap;
+}
+
+.aop-breadcrumbs {
+    font-size: $font-size-small;
+    color: $color-text-muted;
+    margin-bottom: 0.5rem;
+}

@@ -1,0 +1,72 @@
+# =================================================================================================
+# AoP-Online – Standardkonfiguration
+# Werte mit ${VAR:default} können über Umgebungsvariablen überschrieben werden (siehe docker-compose).
+# =================================================================================================
+
+spring:
+  application:
+    name: aop-online
+
+  datasource:
+    url: jdbc:postgresql://${AOP_DB_HOST:localhost}:${AOP_DB_PORT:5432}/${AOP_DB_NAME:aop_online}
+    username: ${AOP_DB_USER:aop_online}
+    password: ${AOP_DB_PASSWORD:change-me}
+
+  jpa:
+    hibernate:
+      # "validate" statt "update": Das Schema wird AUSSCHLIESSLICH über Flyway-Migrationen
+      # verändert (siehe db/migration) - nie "automagisch" durch Hibernate. Das macht jede
+      # Schemaänderung nachvollziehbar und reproduzierbar (wichtig bei einer Ein-Personen-
+      # Administration auf einem Raspberry Pi ohne separates DBA-Team).
+      ddl-auto: validate
+    open-in-view: false # explizite Transaktionsgrenzen in den Services statt "offener" Sitzung
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  thymeleaf:
+    cache: ${AOP_THYMELEAF_CACHE:true}
+
+  servlet:
+    multipart:
+      max-file-size: 10MB   # Obergrenze für Bild-Uploads im Rich-Text-Editor
+      max-request-size: 10MB
+
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 7d
+  mvc:
+    # Eine komplett unbekannte URL (Tippfehler in einem Link) wird dadurch zu einer "echten"
+    # NoHandlerFoundException statt vom statischen Ressourcen-Handler "stillschweigend"
+    # beantwortet zu werden. Der eigentliche Mechanismus, der daraus eine schöne, eigene
+    # Fehlerseite macht, ist aber CustomErrorController (fängt JEDEN 404/500 ab, unabhängig
+    # davon, WORAN er entstanden ist - Servlet-Container-Standardmechanismus über /error).
+
+server:
+  port: 8080
+  error:
+    whitelabel:
+      enabled: false
+
+# -------------------------------------------------------------------------------------------------
+# Anwendungseigene Einstellungen (Präfix "aop")
+# -------------------------------------------------------------------------------------------------
+aop:
+  # BCrypt-Hash der gemeinsamen "Dungeon-Master-Kennung" (siehe ViewModeController).
+  # NIEMALS den Klartext hier eintragen - per Umgebungsvariable AOP_DM_PASSPHRASE_HASH setzen!
+  dm-passphrase-hash: ${AOP_DM_PASSPHRASE_HASH:}
+  admin:
+    # NUR für den allerersten Start relevant (siehe InitialAdminSeeder) - danach ignoriert.
+    bootstrap-username: ${AOP_ADMIN_USERNAME:}
+    bootstrap-password: ${AOP_ADMIN_PASSWORD:}
+  uploads:
+    # Lokales Dateisystem-Verzeichnis für hochgeladene Bilder (siehe Aufgabenstellung,
+    # Abschnitt "Technische Entscheidungen" -> "Speichern von Bildern im lokalen File-System").
+    # Wird im Docker-Compose-Setup auf ein eigenes, persistentes Volume gemountet.
+    directory: ${AOP_UPLOAD_DIR:/data/aop-online/uploads}
+  latex:
+    binary: ${AOP_LATEX_BINARY:pdflatex}
+    timeout-seconds: ${AOP_LATEX_TIMEOUT:20}

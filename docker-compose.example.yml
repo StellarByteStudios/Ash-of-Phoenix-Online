@@ -1,0 +1,66 @@
+# ===================================================================================================
+# docker-compose.example.yml
+# ---------------------------------------------------------------------------------------------------
+# BEISPIEL-Compose-Datei für den Betrieb auf dem Raspberry Pi, zusammen mit dem bereits
+# vorhandenen nginx-Reverse-Proxy (läuft in einem SEPARATEN Compose-Projekt / Container, siehe
+# Aufgabenstellung "Hardware und System"). Diese Datei NICHT 1:1 übernehmen, sondern an die
+# konkrete, bereits vorhandene nginx-/Docker-Umgebung anpassen - siehe docs/DEPLOYMENT.md für
+# die ausführliche Schritt-für-Schritt-Anleitung inkl. eines nginx-Konfigurationsbeispiels.
+#
+# WICHTIGER HINWEIS ZU GEHEIMNISSEN: Alle "change-me"-Werte sowie AOP_DM_PASSPHRASE_HASH und
+# AOP_ADMIN_PASSWORD MÜSSEN vor dem produktiven Einsatz ersetzt werden - idealerweise über eine
+# lokale, NICHT eingecheckte ".env"-Datei (siehe .gitignore) statt direkt in dieser Datei.
+# ===================================================================================================
+
+services:
+
+  aop-online:
+    build: .
+    container_name: aop-online
+    restart: unless-stopped
+    environment:
+      AOP_DB_HOST: aop-online-db
+      AOP_DB_PORT: "5432"
+      AOP_DB_NAME: aop_online
+      AOP_DB_USER: aop_online
+      AOP_DB_PASSWORD: ${AOP_DB_PASSWORD:-change-me}
+      # BCrypt-Hash der gemeinsamen Spielleiter-Kennung - NIEMALS den Klartext hier eintragen.
+      # Erzeugen z.B. mit: htpasswd -bnBC 10 "" 'meine-kennung' | cut -d: -f2
+      AOP_DM_PASSPHRASE_HASH: ${AOP_DM_PASSPHRASE_HASH:?bitte setzen}
+      # Nur für den ALLERERSTEN Start relevant (siehe InitialAdminSeeder) - danach ignoriert.
+      AOP_ADMIN_USERNAME: ${AOP_ADMIN_USERNAME:-admin}
+      AOP_ADMIN_PASSWORD: ${AOP_ADMIN_PASSWORD:?bitte setzen}
+      AOP_UPLOAD_DIR: /data/aop-online/uploads
+    volumes:
+      - aop-online-uploads:/data/aop-online/uploads
+    networks:
+      - proxyweb        # öffentlich erreichbar über den bestehenden nginx-Reverse-Proxy
+      - aop-online-backend  # NUR intern: Kommunikation mit der eigenen Datenbank
+    depends_on:
+      - aop-online-db
+
+  aop-online-db:
+    image: postgres:16-alpine
+    container_name: aop-online-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: aop_online
+      POSTGRES_USER: aop_online
+      POSTGRES_PASSWORD: ${AOP_DB_PASSWORD:-change-me}
+    volumes:
+      - aop-online-db-data:/var/lib/postgresql/data
+    networks:
+      - aop-online-backend   # Datenbank ist BEWUSST NICHT im proxyweb-Netz - kein direkter
+                              # Zugriff von außen bzw. von anderen Containern am Proxy möglich.
+
+volumes:
+  aop-online-db-data:
+  aop-online-uploads:
+
+networks:
+  # Bereits vorhandenes, externes Netzwerk (wird NICHT von dieser Compose-Datei angelegt,
+  # sondern muss schon existieren - siehe Aufgabenstellung "Hardware und System").
+  proxyweb:
+    external: true
+  aop-online-backend:
+    driver: bridge

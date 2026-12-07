@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:replace="~{layout/base :: layout('Bearbeiten: ' + ${page.title()}, ~{::section})}">
+<section class="aop-editor">
+    <h1>Bearbeiten: <span th:text="${page.title()}">Kapitel</span></h1>
+
+    <form th:action="@{'/editor/' + ${page.slugPath()}}" method="post" class="aop-editor__form">
+        <label for="title">Titel</label>
+        <input type="text" id="title" name="title" th:value="${page.title()}" required="required"/>
+
+        <label for="bodyHtml">Inhalt</label>
+        <!--
+          Das Textfeld wird per JavaScript (siehe static/js/richtext-editor-init.js) durch den
+          CKEditor 5 ersetzt (progressive enhancement: ohne JavaScript bleibt ein normales,
+          nutzbares <textarea> übrig). CKEditor selbst wird bewusst NICHT über ein öffentliches
+          CDN eingebunden, sondern als selbst gehosteter Build unter /js/vendor/ckeditor5/
+          erwartet (siehe docs/ARCHITECTURE.md, Abschnitt "CKEditor-Integration" für die genaue
+          Build-Anleitung, inkl. des Plugins für LaTeX-Formelnotation im Editor selbst).
+        -->
+        <textarea id="bodyHtml" name="bodyHtml" rows="20" th:text="${page.bodyHtml()}"></textarea>
+
+        <label for="changeComment">Änderungskommentar (optional, wie ein Commit-Kommentar)</label>
+        <input type="text" id="changeComment" name="changeComment" maxlength="300"/>
+
+        <button type="submit">Speichern</button>
+    </form>
+</section>
+</th:block>
+<script th:src="@{/js/richtext-editor-init.js}"></script>
+</body>
+</html>

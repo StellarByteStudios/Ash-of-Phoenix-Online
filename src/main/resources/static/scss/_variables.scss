@@ -1,0 +1,62 @@
+// =================================================================================================
+// _variables.scss
+// -------------------------------------------------------------------------------------------------
+// EINZIGE Quelle der Wahrheit für Farben, Schriftarten und zentrale Maße.
+// Um das Erscheinungsbild der gesamten Seite zu ändern, genügt es, Werte HIER anzupassen -
+// kein anderes SCSS- oder CSS-File sollte eine Farbe/Schriftart jemals direkt (hart codiert)
+// verwenden. Siehe docs/SCSS_PIPELINE.md für die Erklärung, wie aus diesen Variablen beim
+// Gradle-Build echtes CSS entsteht.
+// =================================================================================================
+
+// ---- Farben (angelehnt an das schlichte, Wikipedia-artige Erscheinungsbild) ----
+$color-background:        #ffffff;
+$color-background-alt:    #f8f9fa; // z.B. Hintergrund von Code-/Zitatblöcken
+$color-text:               #202122;
+$color-text-muted:         #54595d;
+$color-link:               #0b5394;
+$color-link-visited:       #795cb2;
+$color-border:             #a2a9b1;
+$color-border-light:       #eaecf0;
+
+$color-sidebar-bg:         #f6f6f6;
+$color-header-bg:          #ffffff;
+
+$color-dm-accent:          #8a2b2b; // Kennzeichnung von DM-only-Inhalten (Badge, Banner)
+$color-dm-banner-bg:       #fbe9e7;
+
+$color-fallback-banner-bg: #fff8e1; // Hinweisbanner "noch keine Übersetzung vorhanden"
+
+$color-table-header-bg:    #eaecf0;
+$color-table-row-hover:    #f5f8ff;
+
+$color-error:              #b3261e;
+
+// ---- Schriftarten ----
+// Serifenschrift für Fließtext (Wikipedia-typisch, gut lesbar für längere Regeltexte),
+// serifenlose Schrift für UI-Elemente (Navigation, Buttons, Formulare).
+$font-family-base: "Linux Libertine", Georgia, "Times New Roman", serif;
+$font-family-ui:   -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+$font-family-mono: "Fira Code", Consolas, Monaco, monospace; // für Code-/LaTeX-Quelltext im Editor
+
+$font-size-base:  1rem;
+$font-size-small:  0.875rem;
+$font-size-h1:     1.8rem;
+$font-size-h2:     1.4rem;
+$font-size-h3:     1.15rem;
+
+$line-height-base: 1.6;
+
+// ---- Layout-Maße ----
+$sidebar-width:        16rem;
+$header-height:        3.25rem;
+$content-max-width:    60rem;
+$spacing-unit:         0.5rem;
+
+// Mobile-First: DIES ist der einzige Breakpoint, ab dem von "gestapeltem Mobil-Layout"
+// (Navigation oben, einklappbar) auf "Desktop-Layout" (feste linke Sidebar) umgeschaltet wird
+// (siehe _layout.scss).
+$breakpoint-desktop: 64rem; // = 1024px bei 16px Basis-Schriftgröße
+
+// ---- Sonstiges ----
+$border-radius-base: 2px; // bewusst sehr gering - "schlicht, wenig aufregend" (Wikipedia-Stil)
+$transition-fast: 120ms ease-in-out;

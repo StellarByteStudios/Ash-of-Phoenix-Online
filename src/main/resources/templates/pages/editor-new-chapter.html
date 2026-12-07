@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:replace="~{layout/base :: layout('Neues Kapitel anlegen', ~{::section})}">
+<section class="aop-editor">
+    <h1>Neues (Unter-)Kapitel anlegen</h1>
+    <form th:action="@{/editor/neu}" method="post">
+        <label for="parentSlugPath">Übergeordneter Kapitelpfad (leer = neues Hauptkapitel)</label>
+        <input type="text" id="parentSlugPath" name="parentSlugPath" placeholder="z.B. klassen/krieger"/>
+
+        <label for="slug">URL-Kurzname (nur dieses Kapitel, z.B. "kaempfer")</label>
+        <input type="text" id="slug" name="slug" required="required" pattern="[a-z0-9\-]+"/>
+
+        <label for="title">Titel</label>
+        <input type="text" id="title" name="title" required="required"/>
+
+        <label for="visibility">Sichtbarkeit</label>
+        <select id="visibility" name="visibility">
+            <option value="PLAYER">Spieler und Spielleiter</option>
+            <option value="DM_ONLY">Nur Spielleiter</option>
+        </select>
+
+        <button type="submit">Anlegen</button>
+    </form>
+</section>
+</th:block>
+</body>
+</html>

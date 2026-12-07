@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:replace="~{layout/base :: layout('Charakterbogen-Editor', ~{::section})}">
+<section class="aop-editor aop-editor--latex">
+    <h1>Charakterbogen-Editor (LaTeX)</h1>
+    <p>Gib hier LaTeX-Quellcode für einen Charakterbogen ein. Über "PDF erzeugen" wird er
+       serverseitig kompiliert (siehe LatexRenderingService) und als PDF in der Vorschau
+       rechts angezeigt.</p>
+
+    <div class="aop-latex-editor">
+        <textarea id="latexSource" rows="30" th:text="${latexSource}"></textarea>
+        <iframe id="pdfPreview" title="PDF-Vorschau"></iframe>
+    </div>
+
+    <button type="button" id="renderButton">PDF erzeugen</button>
+    <pre id="latexErrorLog" class="aop-error" hidden="hidden"></pre>
+</section>
+</th:block>
+<script th:src="@{/js/charsheet-editor.js}"></script>
+</body>
+</html>

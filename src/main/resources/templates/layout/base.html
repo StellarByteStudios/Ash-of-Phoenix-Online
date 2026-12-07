@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--
+  Basis-Layout für ALLE Seiten der Anwendung.
+  Technik: Thymeleaf-"parametrisierte Fragmente" (seit Thymeleaf 3.1 nativ möglich, siehe
+  docs/ARCHITECTURE.md Abschnitt "Template-Technik") - KEINE zusätzliche layout-dialect-Bibliothek
+  nötig. Aufrufende Seiten (z.B. pages/content-page.html) binden dieses Fragment per
+  th:replace="~{layout/base :: layout(${page.title}, ~{::section})}" ein und übergeben dabei
+  ihren eigenen <section>-Inhalt als "Loch" (content), das hier an der Stelle
+  th:replace="${content}" eingesetzt wird.
+-->
+<html lang="de" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout (pageTitle, content)">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${pageTitle} + ' – Ash of Phoenix Online'">Ash of Phoenix Online</title>
+
+    <!--
+      CSRF-Token als Meta-Tags (siehe static/js/charsheet-editor.js).
+      Hintergrund: Spring Security fügt in th:action-Formulare AUTOMATISCH ein verstecktes
+      CSRF-Feld ein (siehe thymeleaf-extras-springsecurity6 in build.gradle.kts) - das gilt
+      aber NUR für echte HTML-<form>-Submits. Reine JavaScript-fetch()-Aufrufe (wie beim
+      PDF-Rendern des Charakterbogens) müssen das Token manuell als Header mitschicken, sonst
+      weist Spring Security die Anfrage mit 403 ab. Die Variable "_csrf" wird von Spring Security
+      automatisch als Request-Attribut bereitgestellt, sobald CSRF-Schutz aktiv ist (Standardfall
+      in dieser Anwendung) - hier ist KEIN zusätzlicher Controller-Code nötig.
+    -->
+    <meta name="_csrf" th:content="${_csrf?.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf?.headerName}"/>
+
+    <link rel="stylesheet" th:href="@{/css/main.css}"/>
+
+    <!--
+      KaTeX: rendert LaTeX-Formelnotation (z.B. "\(2W6+3\)" im Fließtext) client-seitig als
+      echte Formel. Das ist NICHT dasselbe wie der Charakterbogen-PDF-Export (siehe
+      LatexRenderingService) - hier geht es nur um einzelne Formelausdrücke INNERHALB von
+      Fließtext, nicht um ganze LaTeX-Dokumente. Siehe docs/ARCHITECTURE.md, Abschnitt
+      "LaTeX in Fließtext vs. Charakterbogen-PDF" für die Abgrenzung der beiden Mechanismen.
+      Version bewusst gepinnt (keine "@latest"-Angabe) für reproduzierbare Builds.
+    -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+<!-- ============================================================================= -->
+<!-- Kopfzeile: Logo, Suche, Sprachwahl, Ansichtsmodus-Umschalter, Login/Logout      -->
+<!-- ============================================================================= -->
+<header class="aop-header">
+    <div class="aop-header__brand">
+        <a th:href="@{/}" class="aop-header__logo">Ash of&nbsp;Phoenix&nbsp;Online</a>
+        <button type="button" class="aop-sidebar-toggle" aria-label="Navigation ein-/ausblenden">☰</button>
+    </div>
+
+    <form class="aop-header__search" th:action="@{/suche}" method="get" role="search">
+        <input type="search" name="q" th:placeholder="#{nav.search.placeholder}"
+               autocomplete="off" aria-label="Suche"/>
+    </form>
+
+    <div class="aop-header__actions">
+        <!-- Sprachwahl: ruft dieselbe Seite erneut mit ?lang=xx auf (siehe I18nConfig) -->
+        <a th:href="@{''(lang='de')}" title="Deutsch">DE</a>
+        <a th:href="@{''(lang='en')}" title="English">EN</a>
+
+        <form th:if="${!dmMode}" th:action="@{/ansicht/dm}" method="get" style="display:inline">
+            <button type="submit" th:text="#{nav.viewmode.dm}">Spielleiter-Ansicht</button>
+        </form>
+        <form th:if="${dmMode}" th:action="@{/ansicht/spieler}" method="post" style="display:inline">
+            <button type="submit" th:text="#{nav.viewmode.player}">Spieler-Ansicht</button>
+        </form>
+
+        <a sec:authorize="!isAuthenticated()" th:href="@{/login}" th:text="#{nav.login}">Anmelden</a>
+        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="display:inline">
+            <button type="submit" th:text="#{nav.logout}">Abmelden</button>
+        </form>
+    </div>
+</header>
+
+<div class="aop-layout">
+    <!-- ========================================================================= -->
+    <!-- Navigationsleiste: links auf Desktop, oben/einklappbar auf Mobilgeräten     -->
+    <!-- (siehe static/scss/_layout.scss für das Mobile-First-Verhalten)             -->
+    <!-- ========================================================================= -->
+    <nav class="aop-sidebar" aria-label="Kapitelnavigation"
+         th:replace="~{fragments/sidebar :: sidebarRoot(${navigation})}"></nav>
+
+    <main class="aop-content" th:replace="${content}">
+        <!-- Wird durch den Inhalt der jeweils aufrufenden Seite ersetzt. -->
+    </main>
+</div>
+
+<script th:src="@{/js/table-filter.js}"></script>
+<script th:src="@{/js/sidebar-toggle.js}"></script>
+<script th:src="@{/js/render-math.js}"></script>
+</body>
+</html>

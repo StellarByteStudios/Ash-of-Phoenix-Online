@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:replace="~{layout/base :: layout(#{landing.title}, ~{::section})}">
+<section class="aop-landing">
+    <h1 th:text="#{landing.title}">Willkommen bei Ash of Phoenix Online</h1>
+    <p class="aop-landing__intro" th:text="#{landing.intro}">
+        Dies ist das Online-Regelwerk unserer selbst entwickelten Pen&amp;Paper-Welt.
+    </p>
+
+    <h2>So navigierst du auf dieser Seite</h2>
+    <ul>
+        <li>Links (auf dem Handy: oben über das ☰-Symbol) findest du die
+            <strong>Kapitelnavigation</strong> - sie ist wie bei Wikipedia nach Themen gegliedert.
+        </li>
+        <li>Über die <strong>Suche</strong> oben kommst du direkt zu einem Begriff, z.B.
+            "Feuerball" oder "Verbrennung".
+        </li>
+        <li>Icons wie <img src="/images/icons/flame.svg" class="aop-inline-icon" alt="Verbrennung"/>
+            oder <img src="/images/icons/poison-vial.svg" class="aop-inline-icon" alt="Gift"/>
+            sind anklickbar und führen direkt zur Erklärung des jeweiligen Effekts.
+        </li>
+        <li>Tabellen (z.B. Waffenlisten) lassen sich per Klick auf die Spaltenüberschrift sortieren
+            und über die Filter oberhalb der Tabelle eingrenzen.
+        </li>
+    </ul>
+
+    <h2>Als neuer Spieler solltest du dir zuerst anschauen</h2>
+    <ol>
+        <li><a th:href="@{/wiki/grundmechaniken}">Grundmechaniken</a> - Kampf, Würfe, Leveln</li>
+        <li><a th:href="@{/wiki/attribute}">Attribute</a></li>
+        <li><a th:href="@{/wiki/charaktererstellung}">Charaktererstellung</a></li>
+        <li><a th:href="@{/wiki/rassen}">Rassen</a> und <a th:href="@{/wiki/klassen}">Klassen</a></li>
+    </ol>
+</section>
+</th:block>
+</body>
+</html>

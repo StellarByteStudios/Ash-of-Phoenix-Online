@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:replace="~{layout/base :: layout('Spielleiter-Ansicht', ~{::section})}">
+<section class="aop-narrow-form">
+    <h1>Wechsel in die Spielleiter-Ansicht</h1>
+    <p>Bitte gib die gemeinsame Spielleiter-Kennung ein, um auch Kapitel zu sehen,
+       die für Spieler ausgeblendet sind.</p>
+    <p class="aop-error" th:if="${error}" th:text="${error}">Fehler</p>
+    <form th:action="@{/ansicht/dm}" method="post">
+        <label for="passphrase">Kennung</label>
+        <input type="password" id="passphrase" name="passphrase" required="required"/>
+        <button type="submit">Bestätigen</button>
+    </form>
+</section>
+</th:block>
+</body>
+</html>
