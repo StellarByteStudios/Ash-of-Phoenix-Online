@@ -1,0 +1,18 @@
+# Build-Artefakte
+.gradle/
+build/
+out/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Laufzeit-Daten (lokal gespeicherte Bilder/Uploads, niemals ins Repo)
+uploads/
+*.log
+
+# Umgebungs-/Geheimnisdateien
+.env
+application-local.yml
