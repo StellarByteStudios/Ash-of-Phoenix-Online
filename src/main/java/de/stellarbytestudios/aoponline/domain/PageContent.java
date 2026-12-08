@@ -50,8 +50,7 @@ public class PageContent {
      * Wird im Thymeleaf-Template bewusst mit th:utext (ungeschützt) ausgegeben - das ist hier
      * sicher, WEIL die Sanitization beim Speichern erzwungen wird, nicht erst beim Anzeigen.
      */
-    @Lob
-    @Column(name = "body_html", nullable = false)
+    @Column(name = "body_html", nullable = false, columnDefinition = "TEXT")
     private String bodyHtml;
 
     /**

@@ -50,12 +50,10 @@ public class DataTable {
     @Column(name = "order_index", nullable = false)
     private int orderIndex;
 
-    @Lob
-    @Column(name = "columns_json", nullable = false)
+    @Column(name = "columns_json", nullable = false, columnDefinition = "TEXT")
     private String columnsJson;
 
-    @Lob
-    @Column(name = "rows_json", nullable = false)
+    @Column(name = "rows_json", nullable = false, columnDefinition = "TEXT")
     private String rowsJson;
 
     public DataTable(Chapter chapter, String caption, int orderIndex, String columnsJson, String rowsJson) {

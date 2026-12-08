@@ -39,8 +39,7 @@ public class PageVersion {
     @Column(name = "title", nullable = false, length = 300)
     private String title;
 
-    @Lob
-    @Column(name = "body_html", nullable = false)
+    @Column(name = "body_html", nullable = false, columnDefinition = "TEXT")
     private String bodyHtml;
 
     @Column(name = "edited_by", nullable = false, length = 100)
