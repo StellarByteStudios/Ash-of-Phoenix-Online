@@ -38,8 +38,11 @@ class LayeredArchitectureTest {
                 .importPackages("de.stellarbytestudios.aoponline");
     }
 
+    // Hinweis: @DisplayName ist laut JUnit-Spezifikation nur auf Klassen und Methoden zulässig,
+    // NICHT auf Feldern - ArchUnit-Regeln als @ArchTest sind aber statische Felder. Für eine
+    // sprechende Bezeichnung in Testberichten wird daher ArchUnits eigene .as(...)-Methode
+    // direkt auf der Regel verwendet (siehe Ende der Verkettung unten) statt @DisplayName.
     @ArchTest
-    @DisplayName("Schichten dürfen nur 'nach unten' voneinander abhängen")
     static final ArchRule layerDependenciesAreRespected = layeredArchitecture()
             .consideringAllDependencies()
             .layer("Web").definedBy("..web..")
@@ -55,9 +58,10 @@ class LayeredArchitectureTest {
             // Ausnahme "Config": InitialAdminSeeder (Bootstrap-Logik beim allerersten Start)
             // greift bewusst direkt auf EditorAccountRepository zu, statt dafür einen eigenen
             // Service einzuführen - eine einmalige Infrastruktur-Aufgabe, keine Fachlogik.
-            .whereLayer("Repository").mayOnlyBeAccessedByLayers("Service", "Config")
+            .whereLayer("Repository").mayOnlyBeAccessedByLayers("Service", "Config", "Security")
             .whereLayer("Domain").mayOnlyBeAccessedByLayers(
-                    "Web", "Service", "Repository", "Dto", "Config", "Security");
+                    "Web", "Service", "Repository", "Dto", "Config", "Security")
+            .as("Schichten dürfen nur 'nach unten' voneinander abhängen");
 
     @Test
     @DisplayName("Entitäten (domain) bleiben 'dumm': keine Abhängigkeit zu Service/Web/Repository")

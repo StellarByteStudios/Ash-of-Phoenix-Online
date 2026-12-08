@@ -79,6 +79,7 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.security:spring-security-test")
     testRuntimeOnly("com.h2database:h2") // In-Memory-DB ausschließlich für Tests
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
     // Architektur-Tests: prüfen, dass die Schichten (web -> service -> repository -> domain)
     // nicht "falsch herum" oder quer aufgerufen werden.

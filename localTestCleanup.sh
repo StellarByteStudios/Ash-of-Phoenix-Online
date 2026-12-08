@@ -1,0 +1,1 @@
+docker stop aop-online-db-local && docker rm aop-online-db-local

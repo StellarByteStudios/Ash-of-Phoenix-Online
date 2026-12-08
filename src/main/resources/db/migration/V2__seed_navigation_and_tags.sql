@@ -168,7 +168,7 @@ INSERT INTO chapter (slug, slug_path, parent_id, order_index, visibility, struct
 -- welche Kapitel schon echten Inhalt haben und welche noch migriert werden müssen.
 -- ================================================================================================
 INSERT INTO page_content (chapter_id, locale, title, body_html, updated_at, updated_by)
-SELECT c.id, 'de', INITCAP(REPLACE(c.slug, '-', ' ')),
+SELECT c.id, 'de', REPLACE(c.slug, '-', ' '),
        '<p><em>Dieser Abschnitt wurde als Platzhalter angelegt und noch nicht mit Inhalt aus den '
        || 'Vorlagen-Dokumenten befüllt. Siehe docs/CONTENT_MIGRATION.md.</em></p>',
        CURRENT_TIMESTAMP, 'system-seed'

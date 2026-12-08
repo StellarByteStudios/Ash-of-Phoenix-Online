@@ -82,17 +82,24 @@ public class ChapterContentService {
 
     @SneakyThrows
     private PageView.DataTableView toTableView(DataTable table) {
-        List<PageView.ColumnView> columns = objectMapper.readValue(
+        // WICHTIG: Das Ergebnis von readValue() erst einer explizit typisierten Variable
+        // zuweisen, BEVOR weitere Methoden (hier .stream()) darauf aufgerufen werden.
+        // Grund: readValue() ist generisch (<T> T readValue(...)) - der Compiler kann T nur
+        // dann korrekt als "List<Map<String,Object>>" ableiten, wenn eine Zuweisung an eine
+        // entsprechend deklarierte Variable als "Ziel-Typ" vorliegt. Bei direkter Verkettung
+        // (readValue(...).stream()...) fehlt dieser Ziel-Typ, T wird dann auf seine Grenze
+        // (Object) reduziert - und Object besitzt keine stream()-Methode, was zu genau dem
+        // Compilerfehler "Symbol nicht gefunden: Methode stream(), Ort: Klasse Object" führt.
+        List<Map<String, Object>> rawColumns = objectMapper.readValue(
                 table.getColumnsJson(), objectMapper.getTypeFactory().constructCollectionType(List.class, Map.class)
-        ).stream().map(raw -> {
-            @SuppressWarnings("unchecked") Map<String, Object> m = (Map<String, Object>) raw;
-            return new PageView.ColumnView(
-                    (String) m.get("key"),
-                    (String) m.get("label"),
-                    Boolean.TRUE.equals(m.get("filterable")),
-                    Boolean.TRUE.equals(m.get("sortable"))
-            );
-        }).toList();
+        );
+
+        List<PageView.ColumnView> columns = rawColumns.stream().map(m -> new PageView.ColumnView(
+                (String) m.get("key"),
+                (String) m.get("label"),
+                Boolean.TRUE.equals(m.get("filterable")),
+                Boolean.TRUE.equals(m.get("sortable"))
+        )).toList();
 
         List<Map<String, String>> rows = objectMapper.readValue(
                 table.getRowsJson(), objectMapper.getTypeFactory().constructCollectionType(List.class, Map.class)
