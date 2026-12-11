@@ -1,0 +1,50 @@
+# docker-compose.local.yml
+# Lokale Test-Umgebung (Laptop). Kein nginx, kein externes Netzwerk.
+
+services:
+
+  aop-online:
+    build: .
+    container_name: aop-online-local
+    environment:
+      AOP_DB_HOST: aop-online-db
+      AOP_DB_PORT: "5432"
+      AOP_DB_NAME: aop_online
+      AOP_DB_USER: aop_online
+      AOP_DB_PASSWORD: local-dev-password
+      # BCrypt-Hash der Spielleiter-Kennung. Beispiel unten = Klartext "test"
+      # (nur lokal verwenden!). Eigenen Hash erzeugen mit:
+      #   htpasswd -bnBC 10 "" 'meine-kennung' | cut -d: -f2
+      # WICHTIG: "$" muss in Compose als "$$" geschrieben werden!
+      AOP_DM_PASSPHRASE_HASH: ${AOP_DM_PASSPHRASE_HASH:?bitte AOP_DM_PASSPHRASE_HASH in .env setzen}
+      AOP_ADMIN_USERNAME: admin
+      AOP_ADMIN_PASSWORD: admin
+      AOP_UPLOAD_DIR: /data/aop-online/uploads
+    ports:
+      - "8080:8080"
+    volumes:
+      - aop-online-uploads:/data/aop-online/uploads
+    depends_on:
+      aop-online-db:
+        condition: service_healthy
+
+  aop-online-db:
+    image: postgres:16-alpine
+    container_name: aop-online-db-local
+    environment:
+      POSTGRES_DB: aop_online
+      POSTGRES_USER: aop_online
+      POSTGRES_PASSWORD: local-dev-password
+    ports:
+      - "127.0.0.1:5432:5432"   # optional: Zugriff mit DBeaver/psql von deinem Laptop
+    volumes:
+      - aop-online-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aop_online -d aop_online"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  aop-online-db-data:
+  aop-online-uploads:
