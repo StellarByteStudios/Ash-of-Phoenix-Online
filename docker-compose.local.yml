@@ -11,14 +11,14 @@ services:
       AOP_DB_PORT: "5432"
       AOP_DB_NAME: aop_online
       AOP_DB_USER: aop_online
-      AOP_DB_PASSWORD: local-dev-password
+      AOP_DB_PASSWORD: ${AOP_DB_PASSWORD:-change-me}
       # BCrypt-Hash der Spielleiter-Kennung. Beispiel unten = Klartext "test"
       # (nur lokal verwenden!). Eigenen Hash erzeugen mit:
       #   htpasswd -bnBC 10 "" 'meine-kennung' | cut -d: -f2
       # WICHTIG: "$" muss in Compose als "$$" geschrieben werden!
       AOP_DM_PASSPHRASE_HASH: ${AOP_DM_PASSPHRASE_HASH:?bitte AOP_DM_PASSPHRASE_HASH in .env setzen}
-      AOP_ADMIN_USERNAME: admin
-      AOP_ADMIN_PASSWORD: admin
+      AOP_ADMIN_USERNAME: ${AOP_ADMIN_USERNAME:-admin}
+      AOP_ADMIN_PASSWORD: ${AOP_ADMIN_PASSWORD:?bitte setzen}
       AOP_UPLOAD_DIR: /data/aop-online/uploads
     ports:
       - "8080:8080"
@@ -34,7 +34,7 @@ services:
     environment:
       POSTGRES_DB: aop_online
       POSTGRES_USER: aop_online
-      POSTGRES_PASSWORD: local-dev-password
+      POSTGRES_PASSWORD: ${AOP_DB_PASSWORD:-change-me}
     ports:
       - "127.0.0.1:5432:5432"   # optional: Zugriff mit DBeaver/psql von deinem Laptop
     volumes:
